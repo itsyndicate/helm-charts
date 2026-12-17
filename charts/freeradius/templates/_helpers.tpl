@@ -68,3 +68,9 @@ When externalSecret is enabled, ESO creates it; otherwise it must exist external
 {{- define "freeradius.credentialsSecretName" -}}
 {{- default (printf "%s-credentials" (include "freeradius.fullname" .)) .Values.externalSecret.secretName }}
 {{- end }}
+{{/*
+Headless Service that governs the StatefulSet's pod identities.
+*/}}
+{{- define "freeradius.headlessServiceName" -}}
+{{- printf "%s-headless" (include "freeradius.fullname" .) | trunc 63 | trimSuffix "-" }}
+{{- end }}

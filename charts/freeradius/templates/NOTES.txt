@@ -4,6 +4,12 @@ Service: {{ .Values.service.type }}
   Auth (UDP): {{ .Values.service.authPort }}
   Acct (UDP): {{ .Values.service.acctPort }}
 
+{{- if .Values.persistence.enabled }}
+
+Workload: StatefulSet with a {{ .Values.persistence.size }} volume per replica at {{ .Values.persistence.mountPath }}.
+  kubectl get pvc --namespace {{ .Release.Namespace }} -l app.kubernetes.io/instance={{ .Release.Name }}
+{{- end }}
+
 {{- if eq .Values.service.type "LoadBalancer" }}
 
 Wait for the NLB to become available:
